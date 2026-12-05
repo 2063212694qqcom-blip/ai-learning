@@ -1,91 +1,14 @@
-"""简易计算器：支持 + - * / // ** % 六种运算，带输入校验。"""
+# 计算器：输入两个数，依次算出和、差、积、商
+# 只用第二章知识：注释、变量、input、类型转换、运算符、% 字符串格式化
 
-OPERATORS = {"+", "-", "*", "/", "//", "**", "%"}
+# input 拿到的是字符串，用 float() 转成小数再计算
+a = float(input("请输入第一个数: "))
+b = float(input("请输入第二个数: "))
 
+# 加、减、乘：%.2f 表示保留 2 位小数（对表达式进行格式化）
+print("和 = %.2f" % (a + b))
+print("差 = %.2f" % (a - b))
+print("积 = %.2f" % (a * b))
 
-def ask(prompt):
-    """读取一行输入；输入流结束时返回空串，避免程序崩溃。"""
-    try:
-        return input(prompt)
-    except EOFError:
-        print()
-        return ""
-
-
-def read_number(prompt):
-    """读取一个数字；输入 q 或空行时返回 None，表示退出。"""
-    while True:
-        raw = ask(prompt).strip()
-        if not raw or raw.lower() in ("q", "quit", "退出"):
-            return None
-        try:
-            return float(raw)
-        except ValueError:
-            print("  × 请输入数字（q 退出）。")
-
-
-def calculate(a, op, b):
-    if op == "+":
-        return a + b
-    if op == "-":
-        return a - b
-    if op == "*":
-        return a * b
-    if op == "/":
-        return a / b
-    if op == "//":
-        return a // b
-    if op == "**":
-        return a ** b
-    if op == "%":
-        return a % b
-    raise ValueError(op)
-
-
-def show(value):
-    """整数形式的浮点结果去掉小数点，其余按自然精度显示。"""
-    if isinstance(value, float) and value.is_integer():
-        return str(int(value))
-    return f"{value:g}"
-
-
-def main():
-    print("=== 简易计算器 ===")
-    print("支持运算符: + - * / // ** %    （输入 q 退出）")
-    while True:
-        a = read_number("第一个数: ")
-        if a is None:
-            break
-        op = None
-        while True:
-            text = ask("运算符: ").strip()
-            if not text or text.lower() in ("q", "quit", "退出"):
-                break
-            if text in OPERATORS:
-                op = text
-                break
-            print(f"  × 不支持的运算符「{text}」，请重新输入。")
-        if op is None:
-            break
-        b = read_number("第二个数: ")
-        if b is None:
-            break
-        if op in ("/", "//", "%") and b == 0:
-            print("  × 除数不能为 0。")
-            continue
-        if op == "**" and a < 0 and not b.is_integer():
-            print("  × 负数不能做非整数次幂。")
-            continue
-        try:
-            result = calculate(a, op, b)
-        except OverflowError:
-            print("  × 数值太大，超出计算范围。")
-            continue
-        print(f"{show(a)} {op} {show(b)} = {show(result)}")
-        if ask("继续计算？(y/n): ").strip().lower() not in ("y", "yes", "是"):
-            break
-    print("再见!")
-
-
-if __name__ == "__main__":
-    main()
+# 除法：注意第二个数不能为 0，否则程序会报错
+print("商 = %.2f" % (a / b))
